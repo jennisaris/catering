@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graphify Knowledge Graph - CateringBackend</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      padding: 16px 24px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+    main {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+    #sidebar {
+      width: 320px;
+      background: var(--card-bg);
+      border-right: 1px solid var(--border);
+      padding: 20px;
+      overflow-y: auto;
+    }
+    #viewport {
+      flex: 1;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      overflow-y: auto;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .card.god-node {
+      border-color: #f59e0b;
+      background: #281e11;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .badge.core { background: #d97706; color: #fff; }
+    .badge.tiering { background: #0284c7; color: #fff; }
+    .badge.subscription { background: #059669; color: #fff; }
+    .badge.master { background: #4f46e5; color: #fff; }
+    .badge.catalog { background: #9333ea; color: #fff; }
+    .badge.admin { background: #475569; color: #fff; }
+    .rel-list {
+      margin-top: 12px;
+      font-size: 0.875rem;
+      color: #94a3b8;
+    }
+    .rel-item {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Graphify - Knowledge Graph Explorer</h1>
+    <div>Project: CateringBackend (Laravel 11 + Filament)</div>
+  </header>
+  <main>
+    <div id="sidebar">
+      <h3>Architectural Summary</h3>
+      <p><strong>Primary Hub:</strong> CateringPackage</p>
+      <p><strong>Nodes:</strong> 14 entities mapped</p>
+      <p><strong>Edges:</strong> 14 relationships verified</p>
+      <hr style="border-color: var(--border)">
+      <h4>Subsystems:</h4>
+      <ul>
+        <li>Core Domain Hub</li>
+        <li>Tiering & Benefits</li>
+        <li>Customer Subscriptions</li>
+        <li>Master Data (City, Kitchen, Category)</li>
+        <li>Catalog Media & Reviews</li>
+        <li>Filament Admin Dashboard</li>
+      </ul>
+    </div>
+    <div id="viewport">
+      <div class="card god-node">
+        <span class="badge core">God Node / Core</span>
+        <h3>CateringPackage</h3>
+        <p>Main domain entity connecting catalog, tiers, vendors, and subscriptions.</p>
+        <div class="rel-list">
+          <div class="rel-item">➜ belongsTo City, Category, Kitchen</div>
+          <div class="rel-item">➜ hasMany CateringTier, CateringSubscription</div>
+          <div class="rel-item">➜ hasMany CateringBonus, CateringPhoto, CateringTestimonial</div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge tiering">Tiering</span>
+        <h3>CateringTier</h3>
+        <p>Defines plan levels (e.g. Bronze, Silver, Gold) per package.</p>
+        <div class="rel-list">
+          <div class="rel-item">➜ belongsTo CateringPackage</div>
+          <div class="rel-item">➜ hasMany TierBenefit, CateringSubscription</div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge subscription">Transaction</span>
+        <h3>CateringSubscription</h3>
+        <p>Customer order/subscription record.</p>
+        <div class="rel-list">
+          <div class="rel-item">➜ belongsTo CateringPackage, CateringTier</div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge master">Master Data</span>
+        <h3>City / Kitchen / Category</h3>
+        <p>Lookup & organizational entities.</p>
+        <div class="rel-list">
+          <div class="rel-item">➜ hasMany CateringPackage</div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge catalog">Catalog Media</span>
+        <h3>Photo / Bonus / Testimonial</h3>
+        <p>Media assets, features & reviews.</p>
+        <div class="rel-list">
+          <div class="rel-item">➜ belongsTo CateringPackage</div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge admin">Admin Suite</span>
+        <h3>Filament Admin Resources</h3>
+        <p>10 Filament Resources & SubscriptionStatsOverview widget.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

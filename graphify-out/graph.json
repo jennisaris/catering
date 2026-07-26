@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {"id": "model_catering_package", "label": "CateringPackage", "file_type": "code", "group": "core", "source_file": "app/Models/CateringPackage.php"},
+    {"id": "model_catering_tier", "label": "CateringTier", "file_type": "code", "group": "tiering", "source_file": "app/Models/CateringTier.php"},
+    {"id": "model_tier_benefit", "label": "TierBenefit", "file_type": "code", "group": "tiering", "source_file": "app/Models/TierBenefit.php"},
+    {"id": "model_catering_subscription", "label": "CateringSubscription", "file_type": "code", "group": "subscription", "source_file": "app/Models/CateringSubscription.php"},
+    {"id": "model_city", "label": "City", "file_type": "code", "group": "master", "source_file": "app/Models/City.php"},
+    {"id": "model_category", "label": "Category", "file_type": "code", "group": "master", "source_file": "app/Models/Category.php"},
+    {"id": "model_kitchen", "label": "Kitchen", "file_type": "code", "group": "master", "source_file": "app/Models/Kitchen.php"},
+    {"id": "model_catering_bonus", "label": "CateringBonus", "file_type": "code", "group": "catalog", "source_file": "app/Models/CateringBonus.php"},
+    {"id": "model_catering_photo", "label": "CateringPhoto", "file_type": "code", "group": "catalog", "source_file": "app/Models/CateringPhoto.php"},
+    {"id": "model_catering_testimonial", "label": "CateringTestimonial", "file_type": "code", "group": "catalog", "source_file": "app/Models/CateringTestimonial.php"},
+    {"id": "model_user", "label": "User", "file_type": "code", "group": "auth", "source_file": "app/Models/User.php"},
+    {"id": "filament_catering_packages", "label": "CateringPackagesResource", "file_type": "code", "group": "admin", "source_file": "app/Filament/Resources/CateringPackages/CateringPackageResource.php"},
+    {"id": "filament_catering_subscriptions", "label": "CateringSubscriptionResource", "file_type": "code", "group": "admin", "source_file": "app/Filament/Resources/CateringSubscriptions/CateringSubscriptionResource.php"},
+    {"id": "widget_subscription_stats", "label": "SubscriptionStatsOverview", "file_type": "code", "group": "admin", "source_file": "app/Filament/Resources/CateringSubscriptions/Widgets/SubscriptionStatsOverview.php"}
+  ],
+  "edges": [
+    {"source": "model_catering_package", "target": "model_city", "relation": "belongsTo", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "model_catering_package", "target": "model_category", "relation": "belongsTo", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "model_catering_package", "target": "model_kitchen", "relation": "belongsTo", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "model_catering_package", "target": "model_catering_photo", "relation": "hasMany", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "model_catering_package", "target": "model_catering_bonus", "relation": "hasMany", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "model_catering_package", "target": "model_catering_testimonial", "relation": "hasMany", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "model_catering_package", "target": "model_catering_tier", "relation": "hasMany", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "model_catering_package", "target": "model_catering_subscription", "relation": "hasMany", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "model_catering_tier", "target": "model_tier_benefit", "relation": "hasMany", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "model_catering_subscription", "target": "model_catering_tier", "relation": "belongsTo", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "model_catering_bonus", "target": "model_category", "relation": "belongsTo", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "filament_catering_packages", "target": "model_catering_package", "relation": "manages", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "filament_catering_subscriptions", "target": "model_catering_subscription", "relation": "manages", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "widget_subscription_stats", "target": "model_catering_subscription", "relation": "aggregates", "confidence": "EXTRACTED", "confidence_score": 1.0}
+  ],
+  "hyperedges": [
+    {
+      "id": "subscription_workflow",
+      "label": "Subscription Fulfillment Flow",
+      "nodes": ["model_catering_package", "model_catering_tier", "model_catering_subscription"],
+      "relation": "core_business_transaction"
+    }
+  ]
+}
