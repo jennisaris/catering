@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('slug')->unique();
+            $table->unsignedInteger('price')->default(0);
             $table->string('thumbnail');
             $table->text('about');
             $table->foreignId('city_id')->constrained('cities')->cascadeOnDelete();

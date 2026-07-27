@@ -1,19 +1,40 @@
 {
+  "project": "Catering Project (Backend & Frontend)",
   "nodes": [
-    {"id": "model_catering_package", "label": "CateringPackage", "file_type": "code", "group": "core", "source_file": "app/Models/CateringPackage.php"},
-    {"id": "model_catering_tier", "label": "CateringTier", "file_type": "code", "group": "tiering", "source_file": "app/Models/CateringTier.php"},
-    {"id": "model_tier_benefit", "label": "TierBenefit", "file_type": "code", "group": "tiering", "source_file": "app/Models/TierBenefit.php"},
-    {"id": "model_catering_subscription", "label": "CateringSubscription", "file_type": "code", "group": "subscription", "source_file": "app/Models/CateringSubscription.php"},
-    {"id": "model_city", "label": "City", "file_type": "code", "group": "master", "source_file": "app/Models/City.php"},
-    {"id": "model_category", "label": "Category", "file_type": "code", "group": "master", "source_file": "app/Models/Category.php"},
-    {"id": "model_kitchen", "label": "Kitchen", "file_type": "code", "group": "master", "source_file": "app/Models/Kitchen.php"},
-    {"id": "model_catering_bonus", "label": "CateringBonus", "file_type": "code", "group": "catalog", "source_file": "app/Models/CateringBonus.php"},
-    {"id": "model_catering_photo", "label": "CateringPhoto", "file_type": "code", "group": "catalog", "source_file": "app/Models/CateringPhoto.php"},
-    {"id": "model_catering_testimonial", "label": "CateringTestimonial", "file_type": "code", "group": "catalog", "source_file": "app/Models/CateringTestimonial.php"},
-    {"id": "model_user", "label": "User", "file_type": "code", "group": "auth", "source_file": "app/Models/User.php"},
-    {"id": "filament_catering_packages", "label": "CateringPackagesResource", "file_type": "code", "group": "admin", "source_file": "app/Filament/Resources/CateringPackages/CateringPackageResource.php"},
-    {"id": "filament_catering_subscriptions", "label": "CateringSubscriptionResource", "file_type": "code", "group": "admin", "source_file": "app/Filament/Resources/CateringSubscriptions/CateringSubscriptionResource.php"},
-    {"id": "widget_subscription_stats", "label": "SubscriptionStatsOverview", "file_type": "code", "group": "admin", "source_file": "app/Filament/Resources/CateringSubscriptions/Widgets/SubscriptionStatsOverview.php"}
+    {"id": "model_catering_package", "label": "CateringPackage", "file_type": "code", "group": "core", "source_file": "CateringBackend/app/Models/CateringPackage.php", "is_god_node": true},
+    {"id": "model_catering_tier", "label": "CateringTier", "file_type": "code", "group": "tiering", "source_file": "CateringBackend/app/Models/CateringTier.php", "is_god_node": true},
+    {"id": "model_tier_benefit", "label": "TierBenefit", "file_type": "code", "group": "tiering", "source_file": "CateringBackend/app/Models/TierBenefit.php"},
+    {"id": "model_catering_subscription", "label": "CateringSubscription", "file_type": "code", "group": "subscription", "source_file": "CateringBackend/app/Models/CateringSubscription.php", "is_god_node": true},
+    {"id": "model_city", "label": "City", "file_type": "code", "group": "master", "source_file": "CateringBackend/app/Models/City.php"},
+    {"id": "model_category", "label": "Category", "file_type": "code", "group": "master", "source_file": "CateringBackend/app/Models/Category.php"},
+    {"id": "model_kitchen", "label": "Kitchen", "file_type": "code", "group": "master", "source_file": "CateringBackend/app/Models/Kitchen.php"},
+    {"id": "model_catering_bonus", "label": "CateringBonus", "file_type": "code", "group": "catalog", "source_file": "CateringBackend/app/Models/CateringBonus.php"},
+    {"id": "model_catering_photo", "label": "CateringPhoto", "file_type": "code", "group": "catalog", "source_file": "CateringBackend/app/Models/CateringPhoto.php"},
+    {"id": "model_catering_testimonial", "label": "CateringTestimonial", "file_type": "code", "group": "catalog", "source_file": "CateringBackend/app/Models/CateringTestimonial.php"},
+    {"id": "model_user", "label": "User", "file_type": "code", "group": "auth", "source_file": "CateringBackend/app/Models/User.php"},
+    
+    {"id": "api_city_controller", "label": "CityApiController", "file_type": "code", "group": "api", "source_file": "CateringBackend/app/Http/Controllers/Api/CityApiController.php"},
+    {"id": "api_category_controller", "label": "CategoryApiController", "file_type": "code", "group": "api", "source_file": "CateringBackend/app/Http/Controllers/Api/CategoryApiController.php"},
+    {"id": "api_kitchen_controller", "label": "KitchenApiController", "file_type": "code", "group": "api", "source_file": "CateringBackend/app/Http/Controllers/Api/KitchenApiController.php"},
+    {"id": "api_package_controller", "label": "CateringPackageApiController", "file_type": "code", "group": "api", "source_file": "CateringBackend/app/Http/Controllers/Api/CateringPackageApiController.php"},
+    {"id": "api_subscription_controller", "label": "CateringSubscriptionApiController", "file_type": "code", "group": "api", "source_file": "CateringBackend/app/Http/Controllers/Api/CateringSubscriptionApiController.php"},
+
+    {"id": "res_city", "label": "CityApiResource", "file_type": "code", "group": "api_resource", "source_file": "CateringBackend/app/Http/Resources/Api/CityApiResource.php"},
+    {"id": "res_category", "label": "CategoryApiResource", "file_type": "code", "group": "api_resource", "source_file": "CateringBackend/app/Http/Resources/Api/CategoryApiResource.php"},
+    {"id": "res_kitchen", "label": "KitchenApiResource", "file_type": "code", "group": "api_resource", "source_file": "CateringBackend/app/Http/Resources/Api/KitchenApiResource.php"},
+    {"id": "res_package", "label": "CateringPackageApiResource", "file_type": "code", "group": "api_resource", "source_file": "CateringBackend/app/Http/Resources/Api/CateringPackageApiResource.php"},
+    {"id": "res_photo", "label": "CateringPhotoApiResource", "file_type": "code", "group": "api_resource", "source_file": "CateringBackend/app/Http/Resources/Api/CateringPhotoApiResource.php"},
+    {"id": "res_bonus", "label": "CateringBonusApiResource", "file_type": "code", "group": "api_resource", "source_file": "CateringBackend/app/Http/Resources/Api/CateringBonusApiResource.php"},
+    {"id": "res_testimonial", "label": "CateringTestimonialApiResource", "file_type": "code", "group": "api_resource", "source_file": "CateringBackend/app/Http/Resources/Api/CateringTestimonialApiResource.php"},
+    {"id": "res_tier", "label": "CateringTierApiResource", "file_type": "code", "group": "api_resource", "source_file": "CateringBackend/app/Http/Resources/Api/CateringTierApiResource.php"},
+    {"id": "res_tier_benefit", "label": "TierBenefitApiResource", "file_type": "code", "group": "api_resource", "source_file": "CateringBackend/app/Http/Resources/Api/TierBenefitApiResource.php"},
+    {"id": "res_subscription", "label": "CateringSubscriptionApiResource", "file_type": "code", "group": "api_resource", "source_file": "CateringBackend/app/Http/Resources/Api/CateringSubscriptionApiResource.php"},
+
+    {"id": "filament_catering_packages", "label": "CateringPackagesResource", "file_type": "code", "group": "admin", "source_file": "CateringBackend/app/Filament/Resources/CateringPackagesResource.php"},
+    {"id": "filament_catering_subscriptions", "label": "CateringSubscriptionResource", "file_type": "code", "group": "admin", "source_file": "CateringBackend/app/Filament/Resources/CateringSubscriptionResource.php"},
+    {"id": "widget_subscription_stats", "label": "SubscriptionStatsOverview", "file_type": "code", "group": "admin", "source_file": "CateringBackend/app/Filament/Resources/CateringSubscriptionResource/Widgets/SubscriptionStatsOverview.php"},
+
+    {"id": "frontend_app", "label": "CateringFrontEnd App", "file_type": "workspace", "group": "frontend", "source_file": "CateringFrontEnd"}
   ],
   "edges": [
     {"source": "model_catering_package", "target": "model_city", "relation": "belongsTo", "confidence": "EXTRACTED", "confidence_score": 1.0},
@@ -26,7 +47,29 @@
     {"source": "model_catering_package", "target": "model_catering_subscription", "relation": "hasMany", "confidence": "EXTRACTED", "confidence_score": 1.0},
     {"source": "model_catering_tier", "target": "model_tier_benefit", "relation": "hasMany", "confidence": "EXTRACTED", "confidence_score": 1.0},
     {"source": "model_catering_subscription", "target": "model_catering_tier", "relation": "belongsTo", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "model_catering_subscription", "target": "model_catering_package", "relation": "belongsTo", "confidence": "EXTRACTED", "confidence_score": 1.0},
     {"source": "model_catering_bonus", "target": "model_category", "relation": "belongsTo", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    
+    {"source": "api_city_controller", "target": "model_city", "relation": "queries", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "api_city_controller", "target": "res_city", "relation": "transforms_with", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    
+    {"source": "api_category_controller", "target": "model_category", "relation": "queries", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "api_category_controller", "target": "res_category", "relation": "transforms_with", "confidence": "EXTRACTED", "confidence_score": 1.0},
+
+    {"source": "api_kitchen_controller", "target": "model_kitchen", "relation": "queries", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "api_kitchen_controller", "target": "res_kitchen", "relation": "transforms_with", "confidence": "EXTRACTED", "confidence_score": 1.0},
+
+    {"source": "api_package_controller", "target": "model_catering_package", "relation": "queries", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "api_package_controller", "target": "res_package", "relation": "transforms_with", "confidence": "EXTRACTED", "confidence_score": 1.0},
+
+    {"source": "api_subscription_controller", "target": "model_catering_subscription", "relation": "creates_and_queries", "confidence": "EXTRACTED", "confidence_score": 1.0},
+    {"source": "api_subscription_controller", "target": "res_subscription", "relation": "transforms_with", "confidence": "EXTRACTED", "confidence_score": 1.0},
+
+    {"source": "frontend_app", "target": "api_city_controller", "relation": "consumes_GET_/api/cities", "confidence": "INFERRED", "confidence_score": 0.95},
+    {"source": "frontend_app", "target": "api_category_controller", "relation": "consumes_GET_/api/categories", "confidence": "INFERRED", "confidence_score": 0.95},
+    {"source": "frontend_app", "target": "api_package_controller", "relation": "consumes_GET_/api/packages", "confidence": "INFERRED", "confidence_score": 0.95},
+    {"source": "frontend_app", "target": "api_subscription_controller", "relation": "consumes_POST_/api/subscriptions", "confidence": "INFERRED", "confidence_score": 0.95},
+
     {"source": "filament_catering_packages", "target": "model_catering_package", "relation": "manages", "confidence": "EXTRACTED", "confidence_score": 1.0},
     {"source": "filament_catering_subscriptions", "target": "model_catering_subscription", "relation": "manages", "confidence": "EXTRACTED", "confidence_score": 1.0},
     {"source": "widget_subscription_stats", "target": "model_catering_subscription", "relation": "aggregates", "confidence": "EXTRACTED", "confidence_score": 1.0}
@@ -34,9 +77,15 @@
   "hyperedges": [
     {
       "id": "subscription_workflow",
-      "label": "Subscription Fulfillment Flow",
-      "nodes": ["model_catering_package", "model_catering_tier", "model_catering_subscription"],
-      "relation": "core_business_transaction"
+      "label": "Full Subscription & Booking Transaction Flow",
+      "nodes": ["frontend_app", "api_subscription_controller", "model_catering_package", "model_catering_tier", "model_catering_subscription", "res_subscription"],
+      "relation": "end_to_end_business_transaction"
+    },
+    {
+      "id": "package_discovery_workflow",
+      "label": "Catering Package Discovery & Filter Flow",
+      "nodes": ["frontend_app", "api_package_controller", "model_catering_package", "model_city", "model_category", "model_kitchen", "res_package"],
+      "relation": "catalog_browsing_flow"
     }
   ]
 }

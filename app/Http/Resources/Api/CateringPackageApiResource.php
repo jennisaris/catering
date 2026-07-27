@@ -15,11 +15,17 @@ class CateringPackageApiResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $thumbnailUrl = null;
+        if ($this->thumbnail) {
+            $thumbnailUrl = str_starts_with($this->thumbnail, 'http') ? $this->thumbnail : Storage::url($this->thumbnail);
+        }
+
         return [
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
-            'thumbnail' => $this->thumbnail ? Storage::url($this->thumbnail) : null,
+            'price' => (int) $this->price,
+            'thumbnail' => $thumbnailUrl,
             'about' => $this->about,
             'is_popular' => (bool) $this->is_popular,
             'city' => new CityApiResource($this->whenLoaded('city')),

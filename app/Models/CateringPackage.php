@@ -9,6 +9,7 @@ class CateringPackage extends Model
     protected $fillable = [
         'name',
         'slug',
+        'price',
         'thumbnail',
         'about',
         'city_id',

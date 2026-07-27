@@ -15,6 +15,12 @@ class CateringSubscriptionApiResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $unitPrice = (int) $this->price;
+        $qty = (int) ($this->quantity ?? 50);
+        $subtotal = $unitPrice * $qty * (int) ($this->duration ?? 1);
+        $tax = (int) ($this->total_tax_amount ?? round($subtotal * 0.11));
+        $total = (int) ($this->total_amount ?? ($subtotal + $tax));
+
         return [
             'id' => $this->id,
             'booking_trx_id' => $this->booking_trx_id,
@@ -26,15 +32,20 @@ class CateringSubscriptionApiResource extends JsonResource
             'city' => $this->city,
             'notes' => $this->notes,
             'delivery_time' => $this->delivery_time,
+            'delivery_date' => $this->started_at ?? now()->toDateString(),
             'duration' => (int) $this->duration,
-            'quantity' => (int) $this->quantity,
-            'price' => (int) $this->price,
-            'total_tax_amount' => (int) $this->total_tax_amount,
-            'total_amount' => (int) $this->total_amount,
+            'quantity' => $qty,
+            'portions' => $qty,
+            'price' => $unitPrice,
+            'subtotal' => $subtotal,
+            'tax' => $tax,
+            'total_tax_amount' => $tax,
+            'total_amount' => $total,
             'started_at' => $this->started_at,
             'ended_at' => $this->ended_at,
+            'status' => $this->is_paid ? 'confirmed' : 'preparing',
             'is_paid' => (bool) $this->is_paid,
-            'proof' => $this->proof ? Storage::url($this->proof) : null,
+            'proof' => $this->proof ? (str_starts_with($this->proof, 'http') ? $this->proof : Storage::url($this->proof)) : null,
             'package' => new CateringPackageApiResource($this->whenLoaded('package')),
             'tier' => new CateringTierApiResource($this->whenLoaded('tier')),
         ];

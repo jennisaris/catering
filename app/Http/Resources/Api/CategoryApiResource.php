@@ -15,12 +15,18 @@ class CategoryApiResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $photoUrl = null;
+        if ($this->photo) {
+            $photoUrl = str_starts_with($this->photo, 'http') ? $this->photo : Storage::url($this->photo);
+        }
+
         return [
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
-            'icon' => $this->icon ? Storage::url($this->icon) : null,
-            'packages_count' => $this->whenCounted('packages'),
+            'icon' => $photoUrl,
+            'photo' => $photoUrl,
+            'packages_count' => $this->whenCounted('packages', $this->packages_count ?? null),
             'bonuses' => CateringBonusApiResource::collection($this->whenLoaded('bonuses')),
             'packages' => CateringPackageApiResource::collection($this->whenLoaded('packages')),
         ];

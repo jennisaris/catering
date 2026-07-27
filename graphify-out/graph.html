@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Graphify Knowledge Graph - CateringBackend</title>
+  <title>Graphify Knowledge Graph Explorer - Catering Platform</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -34,23 +34,20 @@
       font-size: 1.25rem;
       color: var(--accent);
     }
+    .subtitle {
+      font-size: 0.875rem;
+      color: #94a3b8;
+    }
     main {
       display: flex;
       flex: 1;
       overflow: hidden;
     }
-    #sidebar {
-      width: 320px;
-      background: var(--card-bg);
-      border-right: 1px solid var(--border);
-      padding: 20px;
-      overflow-y: auto;
-    }
     #viewport {
       flex: 1;
       padding: 24px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 16px;
       overflow-y: auto;
     }
@@ -83,87 +80,75 @@
     .badge.subscription { background: #059669; color: #fff; }
     .badge.master { background: #4f46e5; color: #fff; }
     .badge.catalog { background: #9333ea; color: #fff; }
+    .badge.api { background: #ec4899; color: #fff; }
+    .badge.api_resource { background: #14b8a6; color: #fff; }
     .badge.admin { background: #475569; color: #fff; }
-    .rel-list {
-      margin-top: 12px;
-      font-size: 0.875rem;
-      color: #94a3b8;
-    }
-    .rel-item {
-      margin-bottom: 4px;
+    .badge.frontend { background: #6366f1; color: #fff; }
+    .source-file {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 8px;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Graphify - Knowledge Graph Explorer</h1>
-    <div>Project: CateringBackend (Laravel 11 + Filament)</div>
+    <div>
+      <h1>Graphify - Catering Platform Architecture Graph</h1>
+      <div class="subtitle">Laravel 11 + Filament v3 Admin + REST API + Frontend Consumer</div>
+    </div>
+    <div style="font-size: 0.875rem; color: #38bdf8;">Status: Knowledge Graph Updated</div>
   </header>
   <main>
-    <div id="sidebar">
-      <h3>Architectural Summary</h3>
-      <p><strong>Primary Hub:</strong> CateringPackage</p>
-      <p><strong>Nodes:</strong> 14 entities mapped</p>
-      <p><strong>Edges:</strong> 14 relationships verified</p>
-      <hr style="border-color: var(--border)">
-      <h4>Subsystems:</h4>
-      <ul>
-        <li>Core Domain Hub</li>
-        <li>Tiering & Benefits</li>
-        <li>Customer Subscriptions</li>
-        <li>Master Data (City, Kitchen, Category)</li>
-        <li>Catalog Media & Reviews</li>
-        <li>Filament Admin Dashboard</li>
-      </ul>
-    </div>
     <div id="viewport">
       <div class="card god-node">
-        <span class="badge core">God Node / Core</span>
+        <span class="badge core">Core God Node</span>
         <h3>CateringPackage</h3>
-        <p>Main domain entity connecting catalog, tiers, vendors, and subscriptions.</p>
-        <div class="rel-list">
-          <div class="rel-item">➜ belongsTo City, Category, Kitchen</div>
-          <div class="rel-item">➜ hasMany CateringTier, CateringSubscription</div>
-          <div class="rel-item">➜ hasMany CateringBonus, CateringPhoto, CateringTestimonial</div>
-        </div>
+        <div class="source-file">app/Models/CateringPackage.php</div>
+        <p>Central entity linking City, Category, Kitchen, Photos, Bonuses, Testimonials, Tiers & Subscriptions.</p>
       </div>
-      <div class="card">
-        <span class="badge tiering">Tiering</span>
+
+      <div class="card god-node">
+        <span class="badge tiering">Subsystem Hub</span>
         <h3>CateringTier</h3>
-        <p>Defines plan levels (e.g. Bronze, Silver, Gold) per package.</p>
-        <div class="rel-list">
-          <div class="rel-item">➜ belongsTo CateringPackage</div>
-          <div class="rel-item">➜ hasMany TierBenefit, CateringSubscription</div>
-        </div>
+        <div class="source-file">app/Models/CateringTier.php</div>
+        <p>Bridges CateringPackage with TierBenefits (Silver/Gold/Platinum perks) and Subscriptions.</p>
       </div>
-      <div class="card">
-        <span class="badge subscription">Transaction</span>
+
+      <div class="card god-node">
+        <span class="badge subscription">Transaction Hub</span>
         <h3>CateringSubscription</h3>
-        <p>Customer order/subscription record.</p>
-        <div class="rel-list">
-          <div class="rel-item">➜ belongsTo CateringPackage, CateringTier</div>
-        </div>
+        <div class="source-file">app/Models/CateringSubscription.php</div>
+        <p>Handles customer bookings, financial totals calculation, and transaction state.</p>
       </div>
+
       <div class="card">
-        <span class="badge master">Master Data</span>
-        <h3>City / Kitchen / Category</h3>
-        <p>Lookup & organizational entities.</p>
-        <div class="rel-list">
-          <div class="rel-item">➜ hasMany CateringPackage</div>
-        </div>
+        <span class="badge api">REST Controller</span>
+        <h3>CateringPackageApiController</h3>
+        <div class="source-file">app/Http/Controllers/Api/CateringPackageApiController.php</div>
+        <p>Provides REST endpoints <code>GET /api/packages</code> and <code>GET /api/packages/{slug}</code>.</p>
       </div>
+
       <div class="card">
-        <span class="badge catalog">Catalog Media</span>
-        <h3>Photo / Bonus / Testimonial</h3>
-        <p>Media assets, features & reviews.</p>
-        <div class="rel-list">
-          <div class="rel-item">➜ belongsTo CateringPackage</div>
-        </div>
+        <span class="badge api">REST Controller</span>
+        <h3>CateringSubscriptionApiController</h3>
+        <div class="source-file">app/Http/Controllers/Api/CateringSubscriptionApiController.php</div>
+        <p>Handles checkout <code>POST /api/subscriptions</code> & status check <code>POST /api/subscriptions/check</code>.</p>
       </div>
+
       <div class="card">
-        <span class="badge admin">Admin Suite</span>
-        <h3>Filament Admin Resources</h3>
-        <p>10 Filament Resources & SubscriptionStatsOverview widget.</p>
+        <span class="badge api_resource">API Serializer</span>
+        <h3>CateringPackageApiResource</h3>
+        <div class="source-file">app/Http/Resources/Api/CateringPackageApiResource.php</div>
+        <p>Formats package data, city, category, kitchen, gallery photos, bonuses, and tier options for JSON response.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge frontend">Frontend Client</span>
+        <h3>CateringFrontEnd App</h3>
+        <div class="source-file">CateringFrontEnd</div>
+        <p>Client application consuming REST API endpoints for catering package discovery and online booking checkout.</p>
       </div>
     </div>
   </main>

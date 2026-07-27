@@ -18,6 +18,7 @@ class CategoryApiController extends Controller
     public function show($slug)
     {
         $category = Category::where('slug', $slug)
+            ->withCount('packages')
             ->with(['bonuses', 'packages.city', 'packages.kitchen', 'packages.tiers'])
             ->firstOrFail();
 

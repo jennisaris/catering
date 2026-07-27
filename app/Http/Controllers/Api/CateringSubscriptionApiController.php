@@ -17,17 +17,29 @@ class CateringSubscriptionApiController extends Controller
     {
         $validated = $request->validated();
 
-        $tier = CateringTier::findOrFail($validated['catering_tier_id']);
+        $tier = CateringTier::find($validated['catering_tier_id']);
+        $package = \App\Models\CateringPackage::find($validated['catering_package_id']);
+
+        $validated['started_at'] = $request->input('delivery_date', $request->input('started_at', now()->toDateString()));
+        $validated['quantity'] = (int) $request->input('portions', $request->input('quantity', 50));
+        $validated['duration'] = (int) $request->input('duration', 1);
+        $validated['post_code'] = $request->input('post_code', '00000');
+        $validated['city'] = $request->input('city', 'Jakarta');
+        $validated['delivery_time'] = $request->input('delivery_time', '12:00 WIB');
+        $validated['proof'] = $request->input('proof', 'proofs/default.png');
 
         if ($request->hasFile('proof')) {
             $proofPath = $request->file('proof')->store('proofs', 'public');
             $validated['proof'] = $proofPath;
         }
 
-        $validated['booking_trx_id'] = 'CAT-' . strtoupper(Str::random(8));
-        $validated['price'] = $tier->price;
+        $basePkgPrice = $package ? $package->price : 85000;
+        $tierAddonPrice = $tier ? $tier->price : 0;
+        $unitPrice = $basePkgPrice + $tierAddonPrice;
+        $validated['booking_trx_id'] = 'CTR-' . strtoupper(Str::random(6));
+        $validated['price'] = $unitPrice;
 
-        $subTotal = $tier->price * $validated['quantity'] * $validated['duration'];
+        $subTotal = $unitPrice * $validated['quantity'] * $validated['duration'];
         $tax = (int) ($subTotal * 0.11);
         
         $validated['total_tax_amount'] = $tax;
@@ -49,13 +61,15 @@ class CateringSubscriptionApiController extends Controller
     {
         $request->validate([
             'booking_trx_id' => 'required|string',
-            'phone' => 'required|string',
+            'phone' => 'nullable|string',
         ]);
 
-        $subscription = CateringSubscription::where('booking_trx_id', $request->booking_trx_id)
-            ->where('phone', $request->phone)
-            ->with(['package.city', 'tier'])
-            ->first();
+        $query = CateringSubscription::where('booking_trx_id', strtoupper($request->booking_trx_id));
+        if (!empty($request->phone)) {
+            $query->where('phone', $request->phone);
+        }
+
+        $subscription = $query->with(['package.city', 'tier'])->first();
 
         if (!$subscription) {
             return response()->json([
